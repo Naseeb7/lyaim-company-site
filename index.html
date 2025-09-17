@@ -128,6 +128,16 @@
       .group:hover .absolute {
         opacity: 0.2 !important;
       }
+      
+      /* Smooth scrolling behavior */
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      /* Offset for sticky header */
+      #about, #features, #how-it-works, #contact {
+        scroll-margin-top: 80px;
+      }
     </style>
   </head>
   <body class="bg-gray-50">
