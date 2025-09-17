@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyaim - Fantasy Gaming Platform (Coming Soon)</title>
+    <meta
+      name="description"
+      content="Lyaim - The future of fantasy gaming is almost here. Join the waitlist for early access and exclusive launch bonuses."
+    />
+    <link rel="icon" type="image/webp" href="assets/lyaim-logo.webp" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .feature-card {
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .stats-card {
+        transition: all 0.3s ease;
+      }
+
+      .stats-card:hover {
+        transform: scale(1.05);
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .cta-button {
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .cta-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      /* Animation for blob effects */
+      @keyframes blob {
+        0% {
+          transform: translate(0px, 0px) scale(1);
+        }
+        33% {
+          transform: translate(30px, -50px) scale(1.1);
+        }
+        66% {
+          transform: translate(-20px, 20px) scale(0.9);
+        }
+        100% {
+          transform: translate(0px, 0px) scale(1);
+        }
+      }
+      .animate-blob {
+        animation: blob 7s infinite;
+      }
+      .animation-delay-2000 {
+        animation-delay: 2s;
+      }
+      .animation-delay-4000 {
+        animation-delay: 4s;
+      }
+
+      /* Modal styles */
+      #registrationModal {
+        transition: opacity 0.3s ease;
+      }
+
+      #registrationModal > div {
+        transition: all 0.3s ease;
+      }
+
+      /* Icon visibility and hover effects */
+      .feature-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        position: relative;
+      }
+
+      /* Ensure Font Awesome icons are visible */
+      .feature-icon .fas {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+
+      /* Ensure hover effects work on all feature cards */
+
+      .group:hover .absolute {
+        opacity: 0.2 !important;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 px-4 sm:px-6 lg:px-8 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center">
+          <img
+            src="assets/lyaim-logo.webp"
+            alt="Lyaim Logo"
+            class="h-10 w-10 rounded-full object-cover mr-3"
+          />
+          <h1 class="text-2xl font-bold">Lyaim</h1>
+        </div>
+        <nav class="hidden md:block">
+          <ul class="flex space-x-8">
+            <li>
+              <a href="#about" class="hover:text-purple-200 transition"
+                >About</a
+              >
+            </li>
+            <li>
+              <a href="#features" class="hover:text-purple-200 transition"
+                >Features</a
+              >
+            </li>
+            <li>
+              <a href="#how-it-works" class="hover:text-purple-200 transition"
+                >How It Works</a
+              >
+            </li>
+            <li>
+              <a href="#contact" class="hover:text-purple-200 transition"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <button
+          class="bg-white text-purple-600 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition"
+        >
+          Join Waitlist
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <!-- Animated background elements -->
+      <div class="absolute top-0 left-0 right-0 -z-10 opacity-30">
+        <div
+          class="absolute top-10 left-10 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob"
+        ></div>
+        <div
+          class="absolute top-10 right-10 w-96 h-96 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"
+        ></div>
+        <div
+          class="absolute bottom-10 left-1/2 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"
+        ></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto text-center relative z-10">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6">
+          The Future of
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600"
+            >Fantasy Gaming</span
+          >
+          is Almost Here
+        </h1>
+        <p class="text-xl text-gray-700 mb-6 max-w-3xl mx-auto">
+          <span class="text-blue-600 font-semibold">Build your dream team</span
+          >,
+          <span class="text-purple-600 font-semibold"> Dominate the field</span
+          >, and <span class="text-green-600 font-semibold"> win prizes</span>!
+          🤑
+        </p>
+        <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+          Lyaim is coming soon! Be among the first to experience the next
+          generation of fantasy gaming. Sign up now for early access and
+          exclusive launch bonuses.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mb-6">
+          <button
+            class="cta-button text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg"
+          >
+            Register for Updates
+          </button>
+          <a
+            href="#how-it-works"
+            class="bg-white border-2 border-gray-300 text-gray-800 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-50 transition"
+          >
+            Learn More
+          </a>
+        </div>
+        <p class="text-gray-600 text-center">
+          <i class="fas fa-gift text-purple-600 mr-2"></i>
+          Early users get exclusive signup and referral bonuses!
+        </p>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div class="stats-card bg-white p-6 rounded-xl shadow-md">
+            <div class="text-3xl font-bold text-purple-600 mb-2">10K+</div>
+            <div class="text-gray-600">Potential Players</div>
+          </div>
+          <div class="stats-card bg-white p-6 rounded-xl shadow-md">
+            <div class="text-3xl font-bold text-blue-600 mb-2">50+</div>
+            <div class="text-gray-600">Game Leagues</div>
+          </div>
+          <div class="stats-card bg-white p-6 rounded-xl shadow-md">
+            <div class="text-3xl font-bold text-green-600 mb-2">1000+</div>
+            <div class="text-gray-600">Weekly Contests</div>
+          </div>
+          <div class="stats-card bg-white p-6 rounded-xl shadow-md">
+            <div class="text-3xl font-bold text-orange-600 mb-2">24/7</div>
+            <div class="text-gray-600">Support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            About Lyaim
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6"
+          ></div>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Discover the story behind Lyaim and our passion for creating
+            immersive fantasy experiences
+          </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-12 mb-16">
+          <div class="md:w-1/2">
+            <div class="relative">
+              <div
+                class="w-full h-96 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-xl flex items-center justify-center"
+              >
+                <div class="text-white text-center p-8">
+                  <i class="fas fa-rocket text-amber-300 text-6xl mb-4"></i>
+                  <h3 class="text-2xl font-bold mb-2">Welcome to Lyaim</h3>
+                  <p class="text-lg">Where Your Fantasy World Begins!</p>
+                </div>
+              </div>
+              <div
+                class="absolute -bottom-6 -right-6 w-32 h-32 bg-yellow-400 rounded-full opacity-20 animate-float"
+              ></div>
+              <div
+                class="absolute -top-6 -left-6 w-24 h-24 bg-green-400 rounded-full opacity-20 animate-float"
+                style="animation-delay: 2s"
+              ></div>
+            </div>
+          </div>
+          <div class="md:w-1/2">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Story</h3>
+            <p class="text-gray-700 mb-6">
+              Born from a love for gaming and the thrill of competition, Lyaim
+              was created to give players a space where fantasy, strategy, and
+              fun collide. Our platform offers a seamless experience for both
+              casual gamers and hardcore enthusiasts, with rich content,
+              engaging gameplay, and a strong community to support your journey.
+            </p>
+            <p class="text-gray-700 mb-6">
+              We're committed to innovation. Our platform is always evolving,
+              with new features, game updates, and challenges to keep you
+              engaged. We're here to help you level up your fantasy gaming
+              experience, with endless possibilities for excitement,
+              achievement, and fun.
+            </p>
+            <p class="text-gray-700">
+              With our customer-centric approach, we ensure the highest possible
+              gain for our customers in the most easy, reliable, and secure way.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-200/50 relative overflow-hidden"
+        >
+          <div
+            class="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-blue-600/10 to-purple-600/10 rounded-full"
+          ></div>
+          <div
+            class="absolute -bottom-4 -left-4 w-24 h-24 bg-gradient-to-br from-amber-600/10 to-yellow-600/10 rounded-full"
+          ></div>
+          <p
+            class="font-bold text-xl md:text-2xl text-center text-gray-800 relative z-10"
+          >
+            Join us today and unlock a universe of fantasy gaming where every
+            game is a new adventure. Whether you're chasing the thrill of
+            victory or simply enjoying the journey, there's no limit to where
+            your imagination can take you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Our Core Values
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6"
+          ></div>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            The principles that guide everything we do at Lyaim
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div
+            class="feature-card bg-white p-8 rounded-2xl shadow-lg text-center"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6 mx-auto"
+            >
+              <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Fair Play</h3>
+            <p class="text-gray-600">
+              Transparent and fair contest system that ensures everyone has an
+              equal chance to win.
+            </p>
+          </div>
+
+          <div
+            class="feature-card bg-white p-8 rounded-2xl shadow-lg text-center"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-6 mx-auto"
+            >
+              <i class="fas fa-lightbulb text-purple-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Innovation</h3>
+            <p class="text-gray-600">
+              Cutting-edge fantasy sports technology that keeps our platform
+              fresh and exciting.
+            </p>
+          </div>
+
+          <div
+            class="feature-card bg-white p-8 rounded-2xl shadow-lg text-center"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6 mx-auto"
+            >
+              <i class="fas fa-users text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Community</h3>
+            <p class="text-gray-600">
+              Building a passionate user base where players can connect and
+              compete together.
+            </p>
+          </div>
+
+          <div
+            class="feature-card bg-white p-8 rounded-2xl shadow-lg text-center"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-6 mx-auto"
+            >
+              <i class="fas fa-star text-yellow-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Excellence</h3>
+            <p class="text-gray-600">
+              Continuous platform improvement to deliver the best fantasy gaming
+              experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Platform Features
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6"
+          ></div>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Everything you need to build your dream team and compete for real
+            prizes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="feature-card bg-gray-50 p-8 rounded-2xl shadow-lg">
+            <div
+              class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-users text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Team Building</h3>
+            <p class="text-gray-600">
+              Build your dream team by drafting elite players with detailed
+              statistics and history. Craft unique strategies with our intuitive
+              team selection interface.
+            </p>
+          </div>
+
+          <div class="feature-card bg-gray-50 p-8 rounded-2xl shadow-lg">
+            <div
+              class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-trophy text-purple-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Contests</h3>
+            <p class="text-gray-600">
+              Enter fast-paced matches or high-stakes tournaments with exciting
+              prize pools. Choose from quick contests, premium contests, or
+              tournament contests.
+            </p>
+          </div>
+
+          <div class="feature-card bg-gray-50 p-8 rounded-2xl shadow-lg">
+            <div
+              class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-chart-line text-green-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Leaderboards</h3>
+            <p class="text-gray-600">
+              Track your rank in real-time with global rankings, seasonal
+              rankings, and contest-specific standings. Climb to the top and
+              earn recognition.
+            </p>
+          </div>
+
+          <div class="feature-card bg-gray-50 p-8 rounded-2xl shadow-lg">
+            <div
+              class="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-wallet text-yellow-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              Wallet Management
+            </h3>
+            <p class="text-gray-600">
+              Secure payment processing with PayPal integration and
+              comprehensive transaction history. Manage deposits, withdrawals,
+              and track all financial activities including prize winnings.
+            </p>
+          </div>
+
+          <div class="feature-card bg-gray-50 p-8 rounded-2xl shadow-lg">
+            <div
+              class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-bolt text-red-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              Real-Time Tracking
+            </h3>
+            <p class="text-gray-600">
+              Monitor live scores, player performance, and contest standings in
+              real-time. Stay updated on all your contests with instant
+              notifications.
+            </p>
+          </div>
+
+          <div class="feature-card bg-gray-50 p-8 rounded-2xl shadow-lg">
+            <div
+              class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-mobile-alt text-indigo-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              Mobile Friendly
+            </h3>
+            <p class="text-gray-600">
+              Responsive design optimized for all devices - play from anywhere.
+              Touch-friendly interface that works seamlessly on smartphones and
+              tablets.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Lyaim Section -->
+    <section
+      class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-blue-50"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            Why Choose Lyaim?
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6"
+          ></div>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            What makes Lyaim stand out from the competition
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div
+            class="p-10 rounded-3xl bg-white/80 backdrop-blur-xl shadow-2xl hover:shadow-3xl transition-all duration-500 border border-gray-200/50 transform hover:-translate-y-2 group relative overflow-hidden"
+          >
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl blur opacity-0 group-hover:opacity-20 transition-all duration-500"
+            ></div>
+            <div
+              class="w-20 h-20 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 mx-auto shadow-lg feature-icon"
+            >
+              <i class="fas fa-gamepad text-white text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">
+              Immersive Experience
+            </h3>
+            <p class="text-lg text-gray-600 text-center leading-relaxed">
+              Dive deep into fantasy universes with rich content and engaging
+              gameplay that keeps you coming back for more.
+            </p>
+          </div>
+
+          <div
+            class="p-10 rounded-3xl bg-white/80 backdrop-blur-xl shadow-2xl hover:shadow-3xl transition-all duration-500 border border-gray-200/50 transform hover:-translate-y-2 group relative overflow-hidden"
+          >
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl blur opacity-0 group-hover:opacity-20 transition-all duration-500"
+            ></div>
+            <div
+              class="w-20 h-20 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 mx-auto shadow-lg feature-icon"
+            >
+              <i class="fas fa-users text-white text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">
+              Strong Community
+            </h3>
+            <p class="text-lg text-gray-600 text-center leading-relaxed">
+              Connect with fellow gamers who share your passion for fantasy
+              gaming and build lasting relationships.
+            </p>
+          </div>
+
+          <div
+            class="p-10 rounded-3xl bg-white/80 backdrop-blur-xl shadow-2xl hover:shadow-3xl transition-all duration-500 border border-gray-200/50 transform hover:-translate-y-2 group relative overflow-hidden"
+          >
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl blur opacity-0 group-hover:opacity-20 transition-all duration-500"
+            ></div>
+            <div
+              class="w-20 h-20 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center mb-6 mx-auto shadow-lg feature-icon"
+            >
+              <i class="fas fa-bolt text-white text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">
+              Innovation Focus
+            </h3>
+            <p class="text-lg text-gray-600 text-center leading-relaxed">
+              Always evolving with new features and challenges to keep you
+              engaged and excited about what's coming next.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            How It Works
+          </h2>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6"
+          ></div>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Get started with Lyaim in just a few simple steps.
+          </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-12">
+          <div class="md:w-1/3 text-center">
+            <div
+              class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-6"
+            >
+              <span class="text-2xl font-bold text-blue-600">1</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Create Account</h3>
+            <p class="text-gray-600">
+              Sign up for free and complete your profile setup in minutes. Enter
+              username, email, password, and confirm your account.
+            </p>
+          </div>
+
+          <div class="md:w-1/3 text-center">
+            <div
+              class="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-6"
+            >
+              <span class="text-2xl font-bold text-purple-600">2</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">
+              Build Your Team
+            </h3>
+            <p class="text-gray-600">
+              Draft elite players and create your winning fantasy team strategy.
+              Select exactly 5 players within your budget constraints.
+            </p>
+          </div>
+
+          <div class="md:w-1/3 text-center">
+            <div
+              class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6"
+            >
+              <span class="text-2xl font-bold text-green-600">3</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Win Prizes</h3>
+            <p class="text-gray-600">
+              Compete in contests and climb the leaderboards to win exciting
+              prizes. Track your performance and claim your rewards.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-16 text-center">
+          <button
+            class="cta-button text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg inline-block"
+          >
+            Register for Updates
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 gradient-bg">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+          Be Among the First to Experience Lyaim!
+        </h2>
+        <p class="text-xl text-purple-100 mb-6 max-w-2xl mx-auto">
+          Join our waiting list to be among the first players when we launch.
+          Get early access, exclusive bonuses, and be part of our gaming
+          community from day one.
+        </p>
+        <div
+          class="bg-white/10 backdrop-blur-sm rounded-xl p-4 mb-8 inline-block"
+        >
+          <p class="text-white flex items-center justify-center">
+            <i class="fas fa-gift text-yellow-300 mr-2"></i>
+            <span
+              >Sign up now and get exclusive signup & referral bonuses!</span
+            >
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <button
+            class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition shadow-lg"
+          >
+            Register for Updates
+          </button>
+          <button
+            class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-purple-600 transition"
+          >
+            Learn More
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+          Get In Touch
+        </h2>
+        <div
+          class="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full mb-6"
+        ></div>
+        <p class="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+          Have questions? Our support team is here to help you 24/7.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-8 mb-12">
+          <div class="flex items-center justify-center">
+            <div
+              class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4"
+            >
+              <i class="fas fa-envelope text-blue-600"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900">Email</h3>
+              <p class="text-gray-600">support@lyaim.app</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center">
+            <div
+              class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4"
+            >
+              <i class="fas fa-headset text-purple-600"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900">Support</h3>
+              <p class="text-gray-600">24/7 Live Chat</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center space-x-6">
+          <a
+            href="#"
+            class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-100 transition"
+          >
+            <i class="fab fa-twitter text-gray-600 hover:text-blue-600"></i>
+          </a>
+          <a
+            href="#"
+            class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-800 transition"
+          >
+            <i class="fab fa-facebook-f text-gray-600 hover:text-white"></i>
+          </a>
+          <a
+            href="#"
+            class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-purple-600 transition"
+          >
+            <i class="fab fa-instagram text-gray-600 hover:text-white"></i>
+          </a>
+          <a
+            href="#"
+            class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-400 transition"
+          >
+            <i class="fab fa-discord text-gray-600 hover:text-white"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="flex items-center mb-6 md:mb-0">
+            <img
+              src="assets/lyaim-logo.webp"
+              alt="Lyaim Logo"
+              class="h-10 w-10 rounded-full object-cover mr-3"
+            />
+            <h3 class="text-2xl font-bold">Lyaim</h3>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-8 mb-6 md:mb-0">
+            <a href="#" class="text-gray-400 hover:text-white transition"
+              >Terms of Service</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition"
+              >Help Center</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white transition"
+              >Community Guidelines</a
+            >
+          </div>
+
+          <div class="text-gray-400 text-sm">
+            &copy; 2025 Lyaim. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Font Awesome for Rocket icon -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <!-- Registration Modal -->
+    <div
+      id="registrationModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+    >
+      <div
+        class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl transform transition-all duration-300 scale-95 opacity-0"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <i class="fas fa-rocket text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-2">Coming Soon!</h3>
+          <p class="text-gray-600 mb-6">
+            We're working hard to bring you the ultimate fantasy gaming
+            experience.
+          </p>
+
+          <div
+            class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-4 mb-6 text-left"
+          >
+            <h4 class="font-bold text-gray-900 mb-2">Exclusive Bonuses</h4>
+            <ul class="text-gray-700 space-y-2 text-sm">
+              <li class="flex items-start">
+                <i class="fas fa-gift text-purple-600 mt-1 mr-2"></i>
+                <span>Sign up bonus for early users</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-user-plus text-blue-600 mt-1 mr-2"></i>
+                <span>Referral bonuses for inviting friends</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-trophy text-yellow-600 mt-1 mr-2"></i>
+                <span>Special launch rewards</span>
+              </li>
+            </ul>
+          </div>
+
+          <p class="text-gray-600 mb-6">
+            Register now to be among the first to experience Lyaim when we
+            launch!
+          </p>
+
+          <button
+            id="closeModal"
+            class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:from-blue-700 hover:to-purple-700 transition transform hover:scale-105"
+          >
+            Got it!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script to handle button clicks -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Get modal elements
+        const modal = document.getElementById("registrationModal");
+        const closeModal = document.getElementById("closeModal");
+        const buttons = document.querySelectorAll("button");
+
+        // Function to show modal
+        function showModal() {
+          modal.classList.remove("hidden");
+          setTimeout(() => {
+            const modalContent = modal.querySelector("div");
+            modalContent.classList.remove("scale-95", "opacity-0");
+            modalContent.classList.add("scale-100", "opacity-100");
+          }, 10);
+        }
+
+        // Function to hide modal
+        function hideModal() {
+          const modalContent = modal.querySelector("div");
+          modalContent.classList.remove("scale-100", "opacity-100");
+          modalContent.classList.add("scale-95", "opacity-0");
+          setTimeout(() => {
+            modal.classList.add("hidden");
+          }, 300);
+        }
+
+        // Add click event to all buttons
+        buttons.forEach((button) => {
+          button.addEventListener("click", function (e) {
+            e.preventDefault();
+            showModal();
+          });
+        });
+
+        // Close modal when close button is clicked
+        closeModal.addEventListener("click", hideModal);
+
+        // Close modal when clicking outside the modal content
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) {
+            hideModal();
+          }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+            hideModal();
+          }
+        });
+
+        // Debug Font Awesome icons
+        console.log("Checking Font Awesome icons...");
+        const icons = document.querySelectorAll(".fas");
+        icons.forEach((icon) => {
+          console.log(
+            "Icon class:",
+            icon.className,
+            "Parent:",
+            icon.parentElement.className
+          );
+        });
+
+        // Ensure hover effects work on all cards
+        const cards = document.querySelectorAll(".group");
+        cards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            const blurElement = this.querySelector(".absolute");
+            if (blurElement) {
+              blurElement.style.opacity = "0.2";
+            }
+          });
+
+          card.addEventListener("mouseleave", function () {
+            const blurElement = this.querySelector(".absolute");
+            if (blurElement) {
+              blurElement.style.opacity = "0";
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
